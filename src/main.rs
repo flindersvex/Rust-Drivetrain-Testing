@@ -1,7 +1,8 @@
-use vexide::{controller, prelude::*};
+use vexide::{prelude::*};
 
 const DEADZONE: f64 = 0.01;
 
+#[inline]
 fn clamp<T: std::cmp::PartialOrd + Copy>(a: T, lower: T, upper: T) -> T {
     if a > upper {
         upper
@@ -63,7 +64,7 @@ async fn main(peripherals: Peripherals) {
     let mut robot = Robot {
         controller: peripherals.primary_controller,
 
-        drivetrain: Drivetrain { 
+        drivetrain: Drivetrain {
             left_motors: [
                 Motor::new(peripherals.port_1, Gearset::Blue, Direction::Reverse),
                 Motor::new(peripherals.port_2, Gearset::Blue, Direction::Reverse),
